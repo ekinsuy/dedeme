@@ -113,6 +113,48 @@
             }
         }
     </script>
+ <div class="music-player" onclick="playMusic()" id="musicBtn" style="cursor:pointer; background:#2c3e50; color:white; padding:10px; border-radius:20px; text-align:center; width:150px; margin: 20px auto; font-family: sans-serif;">
+    🎵 Müziği Başlat
+</div>
+
+<audio id="bgMusic" loop>
+    <source src="sarki.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+    function playMusic() {
+        var music = document.getElementById("bgMusic");
+        var btn = document.getElementById("musicBtn");
+        if (music.paused) {
+            music.play();
+            btn.innerHTML = "⏸ Müziği Durdur";
+        } else {
+            music.pause();
+            btn.innerHTML = "🎵 Müziği Başlat";
+        }
+    }
+</script>
+<div class="music-player" onclick="playMusic()" id="musicBtn" style="cursor:pointer; background:#2c3e50; color:white; padding:10px; border-radius:20px; text-align:center; width:150px; margin: 20px auto; font-family: sans-serif;">
+    🎵 Müziği Başlat
+</div>
+
+<audio id="bgMusic" loop>
+    <source src="sarki.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+    function playMusic() {
+        var music = document.getElementById("bgMusic");
+        var btn = document.getElementById("musicBtn");
+        if (music.paused) {
+            music.play();
+            btn.innerHTML = "⏸ Müziği Durdur";
+        } else {
+            music.pause();
+            btn.innerHTML = "🎵 Müziği Başlat";
+        }
+    }
+</script>
 
 </body>
 
