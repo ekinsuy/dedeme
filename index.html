@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="tr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Anısına - Daima Bizimle</title>
+    <style>
+        body {
+            background-color: #f4f1ea;
+            font-family: 'Georgia', serif;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-height: 100vh;
+            padding: 40px 20px;
+            color: #4a4a4a;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        .album-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+            max-width: 1100px;
+            width: 100%;
+        }
+
+        .photo-card {
+            background: #fff;
+            padding: 15px 15px 40px 15px;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+            transition: all 0.5s ease;
+            text-align: center;
+        }
+
+        .photo-card img {
+            width: 100%;
+            height: 300px;
+            object-fit: cover;
+            border: 1px solid #eee;
+        }
+
+        .caption {
+            margin-top: 15px;
+            font-size: 0.9em;
+            color: #7f8c8d;
+            font-style: italic;
+        }
+
+        /* Müzik Butonu Stili */
+        .music-player {
+            position: fixed;
+            bottom: 30px;
+            background: #2c3e50;
+            color: white;
+            padding: 15px 25px;
+            border-radius: 50px;
+            cursor: pointer;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+            z-index: 1000;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="header">
+        <h1>Canım Dedem Anısına</h1>
+        <p>31 Mart • Daima Kalbimizde</p>
+    </div>
+
+    <div class="album-container">
+        <div class="photo-card">
+            <img src="https://i.ibb.co/1JzbKNRP/dedisko.jpg">
+            <div class="caption">Bu neşeli bakış hiç solmayacak...</div>
+        </div>
+
+        <div class="photo-card" style="transform: rotate(2deg);">
+            <img src="https://i.ibb.co/jvyHh1sq/adil.jpg">
+            <div class="caption">Daima kalbimizde...</div>
+        </div>
+
+        <div class="photo-card" style="transform: rotate(-2deg);">
+            <img src="https://i.ibb.co/HfQswRHD/dedem.jpg">
+            <div class="caption">Seni hep bu güzel gülüşünle hatırlayacağız.</div>
+        </div>
+    </div>
+
+    <div class="music-player" onclick="playMusic()" id="musicBtn">
+        🎵 Müziği Başlat
+    </div>
+
+    <audio id="bgMusic" loop>
+        <source src="sarki.mp3" type="audio/mpeg">
+    </audio>
+
+
+    <script>
+        function playMusic() {
+            var music = document.getElementById("bgMusic");
+            var btn = document.getElementById("musicBtn");
+            if (music.paused) {
+                music.play();
+                btn.innerHTML = "⏸ Müziği Durdur";
+            } else {
+                music.pause();
+                btn.innerHTML = "🎵 Müziği Başlat";
+            }
+        }
+    </script>
+
+</body>
+
+</html>
